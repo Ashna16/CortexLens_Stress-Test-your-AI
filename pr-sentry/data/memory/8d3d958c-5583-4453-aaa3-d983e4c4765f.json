@@ -1,0 +1,205 @@
+{
+  "id": "8d3d958c-5583-4453-aaa3-d983e4c4765f",
+  "prNumber": 203,
+  "repo": "acme/platform",
+  "createdAt": "2026-06-12T20:20:21.410Z",
+  "updatedAt": "2026-06-12T20:20:22.900Z",
+  "context": {
+    "prNumber": 203,
+    "prTitle": "BREAKING: migrate to v2 API with schema changes",
+    "prUrl": "https://github.com/acme/platform/pull/203",
+    "repo": "acme/platform",
+    "author": "dev-carol",
+    "branch": "breaking/v2-api",
+    "baseBranch": "main",
+    "diff": "diff --git a/migrations/20250601_v2_schema.sql b/migrations/20250601_v2_schema.sql\nnew file mode 100644\n--- /dev/null\n+++ b/migrations/20250601_v2_schema.sql\n@@ -0,0 +1,8 @@\n+ALTER TABLE users DROP COLUMN legacy_id;\n+ALTER TABLE orders ADD COLUMN v2_metadata JSONB NOT NULL DEFAULT '{}';\n+DROP TABLE deprecated_sessions;",
+    "files": [
+      {
+        "filename": "migrations/20250601_v2_schema.sql",
+        "status": "added",
+        "additions": 8,
+        "deletions": 0,
+        "patch": "+ALTER TABLE users DROP COLUMN legacy_id;\n+ALTER TABLE orders ADD COLUMN v2_metadata JSONB NOT NULL DEFAULT '{}';\n+DROP TABLE deprecated_sessions;"
+      },
+      {
+        "filename": "src/api/v2/routes.ts",
+        "status": "added",
+        "additions": 120,
+        "deletions": 0,
+        "patch": "+// BREAKING: v1 endpoints removed"
+      }
+    ]
+  },
+  "securityFindings": [
+    {
+      "id": "finding-1",
+      "severity": "medium",
+      "category": "database",
+      "title": "Database query modification detected",
+      "description": "Database schema or query changes require careful review.",
+      "file": "migrations/20250601_v2_schema.sql",
+      "ruleViolated": "Never miss database query changes"
+    }
+  ],
+  "executionLog": [
+    {
+      "module": "planner.ts",
+      "action": "Create execution plan",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:21.413Z",
+      "durationMs": 0,
+      "output": {
+        "steps": 9
+      }
+    },
+    {
+      "module": "memory_manager.ts",
+      "action": "Load PR history",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:21.413Z",
+      "durationMs": 0,
+      "output": {
+        "historyCount": 5
+      }
+    },
+    {
+      "module": "tool_router.ts",
+      "action": "Route to analysis tools",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:21.413Z",
+      "durationMs": 0
+    },
+    {
+      "module": "pr_analyzer.ts",
+      "action": "Analyze PR diff",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:21.414Z",
+      "durationMs": 0,
+      "output": {
+        "overview": "PR #203 \"BREAKING: migrate to v2 API with schema changes\" modifies 2 files (+128/-0). 3 potential breaking change(s) identified.",
+        "breakingChanges": [
+          "migrations/20250601_v2_schema.sql: Potential breaking change detected",
+          "migrations/20250601_v2_schema.sql: Schema migration may require downtime",
+          "src/api/v2/routes.ts: Potential breaking change detected"
+        ],
+        "affectedModules": [
+          "migrations",
+          "src"
+        ],
+        "riskLevel": "critical"
+      }
+    },
+    {
+      "module": "security_checker.ts",
+      "action": "Security scan",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:21.415Z",
+      "durationMs": 1,
+      "output": {
+        "findings": 1,
+        "report": "Security Scan: 1 finding(s)\n  medium: 1\n"
+      }
+    },
+    {
+      "module": "pr_analyzer.ts",
+      "action": "Post PR comment",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:21.415Z",
+      "durationMs": 0,
+      "output": {
+        "commentLength": 526
+      }
+    },
+    {
+      "module": "slack_notifier.ts",
+      "action": "Send Slack summary",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:22.563Z",
+      "durationMs": 1148,
+      "output": {
+        "channel": "",
+        "text": "PR #203 review: critical risk, 1 security findings",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": ":fire: PR #203 Review Complete"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "PR #203 \"BREAKING: migrate to v2 API with schema changes\" modifies 2 files (+128/-0). 3 potential breaking change(s) identified."
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Risk Level:*\nCRITICAL"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Security Findings:*\n1"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Breaking Changes:*\n3"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*PR Link:*\n<https://github.com/acme/platform/pull/203|View PR>"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Top Findings:*\n• [medium] Database query modification detected (migrations/20250601_v2_schema.sql)"
+            }
+          }
+        ],
+        "timestamp": "2026-06-12T20:20:21.415Z",
+        "sent": true
+      }
+    },
+    {
+      "module": "issue_creator.ts",
+      "action": "Create follow-up issue",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:22.898Z",
+      "durationMs": 333,
+      "output": {
+        "title": "[PR-Sentry] Security review required for PR #203",
+        "body": "## Automated Security Escalation\n\n**PR:** #203 — https://github.com/acme/platform/pull/203\n**Risk Level:** CRITICAL\n**Findings:** 1 (0 critical/high)\n\n### Summary\nPR #203 \"BREAKING: migrate to v2 API with schema changes\" modifies 2 files (+128/-0). 3 potential breaking change(s) identified.\n\n### Critical Findings\n\n\n### Breaking Changes\n- migrations/20250601_v2_schema.sql: Potential breaking change detected\n- migrations/20250601_v2_schema.sql: Schema migration may require downtime\n- src/api/v2/routes.ts: Potential breaking change detected\n\n---\n*Created automatically by PR-Sentry. Please review before merging.*",
+        "labels": [
+          "pr-sentry",
+          "security-review",
+          "critical"
+        ],
+        "created": false
+      }
+    }
+  ],
+  "slackNotified": true,
+  "issueCreated": true,
+  "commentPosted": true,
+  "status": "completed",
+  "summary": {
+    "overview": "PR #203 \"BREAKING: migrate to v2 API with schema changes\" modifies 2 files (+128/-0). 3 potential breaking change(s) identified.",
+    "breakingChanges": [
+      "migrations/20250601_v2_schema.sql: Potential breaking change detected",
+      "migrations/20250601_v2_schema.sql: Schema migration may require downtime",
+      "src/api/v2/routes.ts: Potential breaking change detected"
+    ],
+    "affectedModules": [
+      "migrations",
+      "src"
+    ],
+    "riskLevel": "critical"
+  }
+}

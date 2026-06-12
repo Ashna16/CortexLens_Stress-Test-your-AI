@@ -1,0 +1,21 @@
+{
+  "name": "cortexlens-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "pr-sentry",
+    "cortexlens"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=cortexlens",
+    "dev:sentry": "npm run dev --workspace=pr-sentry",
+    "dev:all": "concurrently -n sentry,lens -c green,violet \"npm run dev:sentry\" \"npm run dev\"",
+    "stop": "lsof -ti:3000,3001,4000 | xargs kill -9 2>/dev/null || true",
+    "restart": "npm run stop && sleep 1 && npm run dev:all",
+    "build": "npm run build --workspaces",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

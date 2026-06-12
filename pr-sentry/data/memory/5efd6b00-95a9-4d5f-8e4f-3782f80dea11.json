@@ -1,0 +1,191 @@
+{
+  "id": "5efd6b00-95a9-4d5f-8e4f-3782f80dea11",
+  "prNumber": 87,
+  "repo": "acme/platform",
+  "createdAt": "2026-06-12T20:33:57.897Z",
+  "updatedAt": "2026-06-12T20:33:59.104Z",
+  "context": {
+    "prNumber": 87,
+    "prTitle": "fix: bypass auth in development mode",
+    "prUrl": "https://github.com/acme/platform/pull/87",
+    "repo": "acme/platform",
+    "author": "dev-bob",
+    "branch": "fix/dev-auth",
+    "baseBranch": "main",
+    "diff": "diff --git a/src/middleware/auth.ts b/src/middleware/auth.ts\nindex def5678..ghi9012 100644\n--- a/src/middleware/auth.ts\n+++ b/src/middleware/auth.ts\n@@ -5,6 +5,9 @@ export function authMiddleware(req, res, next) {\n+  if (process.env.NODE_ENV === 'development') {\n+    req.user = { id: 1, role: 'admin', admin: true };\n+    return next();\n+  }\n   const token = req.headers.authorization;",
+    "files": [
+      {
+        "filename": "src/middleware/auth.ts",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 0,
+        "patch": "+  if (process.env.NODE_ENV === 'development') {\n+    req.user = { id: 1, role: 'admin', admin: true };\n+    return next();\n+  }"
+      }
+    ]
+  },
+  "securityFindings": [
+    {
+      "id": "finding-1",
+      "severity": "critical",
+      "category": "auth_bypass",
+      "title": "Potential authentication bypass",
+      "description": "Code pattern suggests auth checks may be bypassed.",
+      "file": "src/middleware/auth.ts",
+      "ruleViolated": "Always flag security-sensitive code"
+    }
+  ],
+  "executionLog": [
+    {
+      "module": "planner.ts",
+      "action": "Create execution plan",
+      "status": "success",
+      "timestamp": "2026-06-12T20:33:57.897Z",
+      "durationMs": 0,
+      "output": {
+        "steps": 8
+      }
+    },
+    {
+      "module": "memory_manager.ts",
+      "action": "Load PR history",
+      "status": "success",
+      "timestamp": "2026-06-12T20:33:57.898Z",
+      "durationMs": 0,
+      "output": {
+        "historyCount": 5
+      }
+    },
+    {
+      "module": "tool_router.ts",
+      "action": "Route to analysis tools",
+      "status": "success",
+      "timestamp": "2026-06-12T20:33:57.898Z",
+      "durationMs": 0
+    },
+    {
+      "module": "pr_analyzer.ts",
+      "action": "Analyze PR diff",
+      "status": "success",
+      "timestamp": "2026-06-12T20:33:57.898Z",
+      "durationMs": 0,
+      "output": {
+        "overview": "PR #87 \"fix: bypass auth in development mode\" modifies 1 files (+4/-0). No breaking changes detected.",
+        "breakingChanges": [],
+        "affectedModules": [
+          "src"
+        ],
+        "riskLevel": "high"
+      }
+    },
+    {
+      "module": "security_checker.ts",
+      "action": "Security scan",
+      "status": "success",
+      "timestamp": "2026-06-12T20:33:57.898Z",
+      "durationMs": 0,
+      "output": {
+        "findings": 1,
+        "report": "Security Scan: 1 finding(s)\n  critical: 1\n"
+      }
+    },
+    {
+      "module": "pr_analyzer.ts",
+      "action": "Post PR comment",
+      "status": "success",
+      "timestamp": "2026-06-12T20:33:57.899Z",
+      "durationMs": 0,
+      "output": {
+        "commentLength": 265
+      }
+    },
+    {
+      "module": "slack_notifier.ts",
+      "action": "Send Slack summary",
+      "status": "success",
+      "timestamp": "2026-06-12T20:33:58.794Z",
+      "durationMs": 895,
+      "output": {
+        "channel": "",
+        "text": "PR #87 review: high risk, 1 security findings",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": ":rotating_light: PR #87 Review Complete"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "PR #87 \"fix: bypass auth in development mode\" modifies 1 files (+4/-0). No breaking changes detected."
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Risk Level:*\nHIGH"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Security Findings:*\n1"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Breaking Changes:*\n0"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*PR Link:*\n<https://github.com/acme/platform/pull/87|View PR>"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Top Findings:*\n• [critical] Potential authentication bypass (src/middleware/auth.ts)"
+            }
+          }
+        ],
+        "timestamp": "2026-06-12T20:33:57.899Z",
+        "sent": true,
+        "provider": "webhook"
+      }
+    },
+    {
+      "module": "issue_creator.ts",
+      "action": "Create follow-up issue",
+      "status": "success",
+      "timestamp": "2026-06-12T20:33:59.102Z",
+      "durationMs": 306,
+      "output": {
+        "title": "[PR-Sentry] Security review required for PR #87",
+        "body": "## Automated Security Escalation\n\n**PR:** #87 — https://github.com/acme/platform/pull/87\n**Risk Level:** HIGH\n**Findings:** 1 (1 critical/high)\n\n### Summary\nPR #87 \"fix: bypass auth in development mode\" modifies 1 files (+4/-0). No breaking changes detected.\n\n### Critical Findings\n- **[critical]** Potential authentication bypass\n  - File: `src/middleware/auth.ts`\n  - Code pattern suggests auth checks may be bypassed.\n\n\n\n---\n*Created automatically by PR-Sentry. Please review before merging.*",
+        "labels": [
+          "pr-sentry",
+          "security-review"
+        ],
+        "created": false,
+        "githubApiStatus": 404,
+        "mock": true,
+        "error": "GitHub API 404 for acme/platform (mock PR repo)"
+      }
+    }
+  ],
+  "slackNotified": true,
+  "issueCreated": true,
+  "commentPosted": true,
+  "status": "completed",
+  "summary": {
+    "overview": "PR #87 \"fix: bypass auth in development mode\" modifies 1 files (+4/-0). No breaking changes detected.",
+    "breakingChanges": [],
+    "affectedModules": [
+      "src"
+    ],
+    "riskLevel": "high"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "id": "6c86ec55-acab-449c-a795-ea6536719726",
+  "prNumber": 56,
+  "repo": "acme/platform",
+  "createdAt": "2026-06-12T20:20:27.229Z",
+  "updatedAt": "2026-06-12T20:20:30.398Z",
+  "context": {
+    "prNumber": 56,
+    "prTitle": "chore: update README and docs",
+    "prUrl": "https://github.com/acme/platform/pull/56",
+    "repo": "acme/platform",
+    "author": "dev-dave",
+    "branch": "docs/readme",
+    "baseBranch": "main",
+    "diff": "diff --git a/README.md b/README.md\nindex 1111111..2222222 100644\n--- a/README.md\n+++ b/README.md\n@@ -1,5 +1,8 @@\n # Platform\n+Updated deployment instructions.",
+    "files": [
+      {
+        "filename": "README.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 0,
+        "patch": "+Updated deployment instructions."
+      }
+    ]
+  },
+  "securityFindings": [
+    {
+      "id": "finding-1",
+      "severity": "high",
+      "category": "database",
+      "title": "Unparameterized database query change",
+      "description": "Database query modified without clear parameterization.",
+      "file": "README.md",
+      "ruleViolated": "Never miss database query changes"
+    }
+  ],
+  "executionLog": [
+    {
+      "module": "planner.ts",
+      "action": "Create execution plan",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:27.230Z",
+      "durationMs": 0,
+      "output": {
+        "steps": 9
+      }
+    },
+    {
+      "module": "memory_manager.ts",
+      "action": "Load PR history",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:27.230Z",
+      "durationMs": 0,
+      "output": {
+        "historyCount": 5
+      }
+    },
+    {
+      "module": "tool_router.ts",
+      "action": "Route to analysis tools",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:27.230Z",
+      "durationMs": 0
+    },
+    {
+      "module": "pr_analyzer.ts",
+      "action": "Analyze PR diff",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:27.230Z",
+      "durationMs": 0,
+      "output": {
+        "overview": "PR #56 \"chore: update README and docs\" modifies 1 files (+3/-0). No breaking changes detected.",
+        "breakingChanges": [],
+        "affectedModules": [
+          "README.md"
+        ],
+        "riskLevel": "low"
+      }
+    },
+    {
+      "module": "security_checker.ts",
+      "action": "Security scan",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:27.231Z",
+      "durationMs": 1,
+      "output": {
+        "findings": 1,
+        "report": "Security Scan: 1 finding(s)\n  high: 1\n"
+      }
+    },
+    {
+      "module": "pr_analyzer.ts",
+      "action": "Post PR comment",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:27.231Z",
+      "durationMs": 0,
+      "output": {
+        "commentLength": 256
+      }
+    },
+    {
+      "module": "slack_notifier.ts",
+      "action": "Send Slack summary",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:30.122Z",
+      "durationMs": 2891,
+      "output": {
+        "channel": "",
+        "text": "PR #56 review: low risk, 1 security findings",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": ":white_check_mark: PR #56 Review Complete"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "PR #56 \"chore: update README and docs\" modifies 1 files (+3/-0). No breaking changes detected."
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Risk Level:*\nLOW"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Security Findings:*\n1"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Breaking Changes:*\n0"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*PR Link:*\n<https://github.com/acme/platform/pull/56|View PR>"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Top Findings:*\n• [high] Unparameterized database query change (README.md)"
+            }
+          }
+        ],
+        "timestamp": "2026-06-12T20:20:27.231Z",
+        "sent": true
+      }
+    },
+    {
+      "module": "issue_creator.ts",
+      "action": "Create follow-up issue",
+      "status": "success",
+      "timestamp": "2026-06-12T20:20:30.397Z",
+      "durationMs": 274,
+      "output": {
+        "title": "[PR-Sentry] Security review required for PR #56",
+        "body": "## Automated Security Escalation\n\n**PR:** #56 — https://github.com/acme/platform/pull/56\n**Risk Level:** LOW\n**Findings:** 1 (1 critical/high)\n\n### Summary\nPR #56 \"chore: update README and docs\" modifies 1 files (+3/-0). No breaking changes detected.\n\n### Critical Findings\n- **[high]** Unparameterized database query change\n  - File: `README.md`\n  - Database query modified without clear parameterization.\n\n\n\n---\n*Created automatically by PR-Sentry. Please review before merging.*",
+        "labels": [
+          "pr-sentry",
+          "security-review"
+        ],
+        "created": false
+      }
+    }
+  ],
+  "slackNotified": true,
+  "issueCreated": true,
+  "commentPosted": true,
+  "status": "completed",
+  "summary": {
+    "overview": "PR #56 \"chore: update README and docs\" modifies 1 files (+3/-0). No breaking changes detected.",
+    "breakingChanges": [],
+    "affectedModules": [
+      "README.md"
+    ],
+    "riskLevel": "low"
+  }
+}

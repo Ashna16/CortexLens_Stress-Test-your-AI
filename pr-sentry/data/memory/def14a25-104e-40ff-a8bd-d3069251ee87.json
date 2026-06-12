@@ -1,0 +1,202 @@
+{
+  "id": "def14a25-104e-40ff-a8bd-d3069251ee87",
+  "prNumber": 142,
+  "repo": "acme/platform",
+  "createdAt": "2026-06-12T20:14:03.146Z",
+  "updatedAt": "2026-06-12T20:14:03.152Z",
+  "context": {
+    "prNumber": 142,
+    "prTitle": "feat: add user search endpoint with dynamic queries",
+    "prUrl": "https://github.com/acme/platform/pull/142",
+    "repo": "acme/platform",
+    "author": "dev-alice",
+    "branch": "feat/user-search",
+    "baseBranch": "main",
+    "diff": "diff --git a/src/api/users/search.ts b/src/api/users/search.ts\nnew file mode 100644\nindex 0000000..abc1234\n--- /dev/null\n+++ b/src/api/users/search.ts\n@@ -0,0 +1,15 @@\n+export async function searchUsers(query: string) {\n+  const sql = `SELECT * FROM users WHERE name LIKE '%${query}%'`;\n+  return db.execute(sql);\n+}",
+    "files": [
+      {
+        "filename": "src/api/users/search.ts",
+        "status": "added",
+        "additions": 15,
+        "deletions": 0,
+        "patch": "+export async function searchUsers(query: string) {\n+  const sql = `SELECT * FROM users WHERE name LIKE '%${query}%'`;\n+  return db.execute(sql);\n+}"
+      }
+    ]
+  },
+  "securityFindings": [
+    {
+      "id": "finding-1",
+      "severity": "critical",
+      "category": "sql_injection",
+      "title": "Potential SQL injection vulnerability",
+      "description": "String interpolation detected in database query. Use parameterized queries.",
+      "file": "src/api/users/search.ts",
+      "ruleViolated": "Never miss database query changes"
+    },
+    {
+      "id": "finding-2",
+      "severity": "high",
+      "category": "database",
+      "title": "Unparameterized database query change",
+      "description": "Database query modified without clear parameterization.",
+      "file": "src/api/users/search.ts",
+      "ruleViolated": "Never miss database query changes"
+    }
+  ],
+  "executionLog": [
+    {
+      "module": "planner.ts",
+      "action": "Create execution plan",
+      "status": "success",
+      "timestamp": "2026-06-12T20:14:03.147Z",
+      "durationMs": 0,
+      "output": {
+        "steps": 9
+      }
+    },
+    {
+      "module": "memory_manager.ts",
+      "action": "Load PR history",
+      "status": "success",
+      "timestamp": "2026-06-12T20:14:03.148Z",
+      "durationMs": 1,
+      "output": {
+        "historyCount": 4
+      }
+    },
+    {
+      "module": "tool_router.ts",
+      "action": "Route to analysis tools",
+      "status": "success",
+      "timestamp": "2026-06-12T20:14:03.148Z",
+      "durationMs": 0
+    },
+    {
+      "module": "pr_analyzer.ts",
+      "action": "Analyze PR diff",
+      "status": "success",
+      "timestamp": "2026-06-12T20:14:03.148Z",
+      "durationMs": 0,
+      "output": {
+        "overview": "PR #142 \"feat: add user search endpoint with dynamic queries\" modifies 1 files (+15/-0). No breaking changes detected.",
+        "breakingChanges": [],
+        "affectedModules": [
+          "src"
+        ],
+        "riskLevel": "low"
+      }
+    },
+    {
+      "module": "security_checker.ts",
+      "action": "Security scan",
+      "status": "success",
+      "timestamp": "2026-06-12T20:14:03.149Z",
+      "durationMs": 1,
+      "output": {
+        "findings": 2,
+        "report": "Security Scan: 2 finding(s)\n  critical: 1\n  high: 1\n"
+      }
+    },
+    {
+      "module": "pr_analyzer.ts",
+      "action": "Post PR comment",
+      "status": "success",
+      "timestamp": "2026-06-12T20:14:03.149Z",
+      "durationMs": 0,
+      "output": {
+        "commentLength": 280
+      }
+    },
+    {
+      "module": "slack_notifier.ts",
+      "action": "Send Slack summary",
+      "status": "success",
+      "timestamp": "2026-06-12T20:14:03.150Z",
+      "durationMs": 0,
+      "output": {
+        "channel": "",
+        "text": "PR #142 review: low risk, 2 security findings",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": ":white_check_mark: PR #142 Review Complete"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "PR #142 \"feat: add user search endpoint with dynamic queries\" modifies 1 files (+15/-0). No breaking changes detected."
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Risk Level:*\nLOW"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Security Findings:*\n2"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Breaking Changes:*\n0"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*PR Link:*\n<https://github.com/acme/platform/pull/142|View PR>"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Top Findings:*\n• [critical] Potential SQL injection vulnerability (src/api/users/search.ts)\n• [high] Unparameterized database query change (src/api/users/search.ts)"
+            }
+          }
+        ],
+        "timestamp": "2026-06-12T20:14:03.150Z",
+        "sent": true,
+        "mock": true
+      }
+    },
+    {
+      "module": "issue_creator.ts",
+      "action": "Create follow-up issue",
+      "status": "success",
+      "timestamp": "2026-06-12T20:14:03.151Z",
+      "durationMs": 0,
+      "output": {
+        "title": "[PR-Sentry] Security review required for PR #142",
+        "body": "## Automated Security Escalation\n\n**PR:** #142 — https://github.com/acme/platform/pull/142\n**Risk Level:** LOW\n**Findings:** 2 (2 critical/high)\n\n### Summary\nPR #142 \"feat: add user search endpoint with dynamic queries\" modifies 1 files (+15/-0). No breaking changes detected.\n\n### Critical Findings\n- **[critical]** Potential SQL injection vulnerability\n  - File: `src/api/users/search.ts`\n  - String interpolation detected in database query. Use parameterized queries.\n\n- **[high]** Unparameterized database query change\n  - File: `src/api/users/search.ts`\n  - Database query modified without clear parameterization.\n\n\n\n---\n*Created automatically by PR-Sentry. Please review before merging.*",
+        "labels": [
+          "pr-sentry",
+          "security-review",
+          "sql-injection"
+        ],
+        "created": true,
+        "mock": true,
+        "number": 706,
+        "url": "https://github.com/acme/platform/issues/706"
+      }
+    }
+  ],
+  "slackNotified": true,
+  "issueCreated": true,
+  "commentPosted": true,
+  "status": "completed",
+  "summary": {
+    "overview": "PR #142 \"feat: add user search endpoint with dynamic queries\" modifies 1 files (+15/-0). No breaking changes detected.",
+    "breakingChanges": [],
+    "affectedModules": [
+      "src"
+    ],
+    "riskLevel": "low"
+  },
+  "issueNumber": 706
+}
